@@ -49,13 +49,12 @@ This exploratory reanalysis reused five saved runs (seeds 11, 23, 42, 67 and
 101) for each section. The LR database and eligible candidate set were fixed
 across weights within each section. Eligibility required at least 10 unique
 supporting edges in every run. Each score averages the within-run weighted
-percentiles. Rank 1 indicates highest priority. The submitted cSCC analysis
-in Figure 3c used 164 eligible pairs. This reanalysis used 165 eligible pairs
-after adding MMP9–LRP1 to the candidate database.
+percentiles. Rank 1 indicates highest priority. The cSCC reanalysis reused the
+164 eligible pairs and five saved runs behind Figure 3c of the submitted manuscript.
 
 | Section | Eligible pairs | LR pair | 1.0 (attention-only) | 0.75 | 0.5 | 0.25 | 0.0 (support-only) |
 |---|---:|---|---:|---:|---:|---:|---:|
-| cSCC | 165 | TNC–SDC1 | 14 | 1 | 7 | 35 | 46 |
+| cSCC | 164 | TNC–SDC1 | 13 | 1 | 7 | 37 | 46 |
 | HGSOC | 242 | THBS2–CD47 | 9 | 3 | 5 | 22 | 59 |
 | HGSOC | 242 | CXCL12–CXCR4 | 41 | 6 | 3 | 7 | 25 |
 | DCIS | 428 | CDH5–CDH5 | 46 | 7 | 8 | 24 | 58 |
@@ -70,7 +69,7 @@ four-run omission (fixed five-run eligible candidate set, ties included):
 
 | Section | 1.0 (attention-only) | 0.75 | 0.5 | 0.25 | 0.0 (support-only) |
 |---|---:|---:|---:|---:|---:|
-| cSCC | 0.750–1.000 | 1.000–1.000 | 0.500–0.909 | 0.833–1.000 | 1.000–1.000 |
+| cSCC | 0.818–1.000 | 0.818–1.000 | 0.235–0.917 | 0.833–1.000 | 1.000–1.000 |
 | HGSOC | 0.750–1.000 | 0.818–1.000 | 0.818–1.000 | 1.000–1.000 | 1.000–1.000 |
 | DCIS | 0.667–1.000 | 0.667–0.818 | 0.818–1.000 | 0.818–1.000 | 1.000–1.000 |
 | TNBC | 0.429–1.000 | 0.538–1.000 | 0.538–1.000 | 0.538–1.000 | 1.000–1.000 |

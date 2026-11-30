@@ -137,17 +137,16 @@ supporting edges in every included run to receive a consensus rank.
 | `attention_weight` (α) | When to use it | Output file |
 |---:|---|---|
 | `1.0` (default) | Use the original attention-only consensus. | `lr_pair_ensemble_statistics.csv` |
-| `0.75` | Start here for support-aware ranking with attention as the main signal (75% attention, 25% support). | `lr_pair_ensemble_w075_statistics.csv` |
+| `0.75` | Combine 75% attention with 25% edge support. | `lr_pair_ensemble_w075_statistics.csv` |
 | `0.5` | Give attention and edge coverage equal weight. | `lr_pair_ensemble_w0p5_statistics.csv` |
 | `0.0` | Use edge coverage alone as a baseline. | `lr_pair_ensemble_w0p0_statistics.csv` |
 
-Lower weights favor broadly supported pairs and can move spatially restricted
-candidates down the ranking.
-
-In five saved cSCC runs, TNC–SDC1 ranked 14th at `1.0`, first at `0.75`, and
-seventh at `0.5`. In HGSOC, the top 10% recovered 3/18 published interface
-candidates at `1.0` and 9/18 at both `0.75` and `0.5`. At the top 20%,
-`0.5` recovered 14/18 and `0.75` recovered 10/18. See the
+Higher weights emphasize learned contextual attention. Lower weights give more
+influence to the number of supporting edges. In an exploratory reanalysis of
+four tumor sections, intermediate weights moved several biologically relevant
+candidates higher in the rankings. The results varied by section and evaluation
+criterion. Use `0.75` as an empirical starting point when you want attention to
+drive the ranking and edge support to contribute. See the
 [five-weight comparison and seed stability results](docs/reproduction.md#configurable-lr-consensus-ranking).
 
 Set `attention_weight=0.75` in the multi-seed `spg.cellcom(...)` call above

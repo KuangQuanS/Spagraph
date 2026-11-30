@@ -45,12 +45,13 @@ shows how to evaluate different weights on the same saved per-seed
 
 ### Matched rankings from the same five runs
 
-This reanalysis reused the five saved runs (seeds 11, 23, 42, 67 and 101) for
-each section. The LR database and eligible candidate set were fixed across
-weights within each section. Eligibility required at least 10 unique
+This exploratory reanalysis reused five saved runs (seeds 11, 23, 42, 67 and
+101) for each section. The LR database and eligible candidate set were fixed
+across weights within each section. Eligibility required at least 10 unique
 supporting edges in every run. Each score averages the within-run weighted
-percentiles. Rank 1 indicates highest priority. The cSCC reanalysis used the
-165-candidate set that includes MMP9–LRP1.
+percentiles. Rank 1 indicates highest priority. The submitted cSCC analysis
+in Figure 3c used 164 eligible pairs. This reanalysis used 165 eligible pairs
+after adding MMP9–LRP1 to the candidate database.
 
 | Section | Eligible pairs | LR pair | 1.0 (attention-only) | 0.75 | 0.5 | 0.25 | 0.0 (support-only) |
 |---|---:|---|---:|---:|---:|---:|---:|
@@ -74,8 +75,9 @@ four-run omission (fixed five-run eligible candidate set, ties included):
 | DCIS | 0.667–1.000 | 0.667–0.818 | 0.818–1.000 | 0.818–1.000 | 1.000–1.000 |
 | TNBC | 0.429–1.000 | 0.538–1.000 | 0.538–1.000 | 0.538–1.000 | 1.000–1.000 |
 
-The support-only rankings were identical across the seed omissions in these
-fixed graphs. The overlap measures sensitivity to omitting a training seed.
+Supporting-edge counts were fixed across training seeds in these graphs, so
+the support-only rankings were identical across seed omissions. The overlap
+measures sensitivity to omitting a training seed.
 
 ### Common-set comparisons
 

@@ -39,45 +39,61 @@ archived files from
 ## Configurable LR consensus ranking
 
 The default attention weight is `1.0`, with the original aggregation and
-filenames. The [README example](../README.md#optional-stage-2-ensemble--configurable-stage-3-consensus)
+filenames. The [README example](../README.md#configurable-stage-3-consensus)
 shows how to evaluate different weights on the same saved per-seed
 `lr_pair_statistics.csv` files.
 
 ### Matched rankings from the same five runs
 
-All weights used the same archived outputs, LR database and eligible pair set
-within each section. Values are ranks within the Spagraph candidate set (rank 1
-indicates highest priority).
+This reanalysis reused the five saved runs (seeds 11, 23, 42, 67 and 101) for
+each section. The LR database and eligible candidate set were fixed across
+weights within each section. Eligibility required at least 10 unique
+supporting edges in every run. Each score averages the within-run weighted
+percentiles. Rank 1 indicates highest priority. The cSCC reanalysis used the
+165-candidate set that includes MMP9–LRP1.
 
-| Section | Eligible pairs | LR pair | 1.0 (attention-only) | 0.75 | 0.5 |
-|---|---:|---|---:|---:|---:|
-| cSCC | 165 | TNC–SDC1 | 14 | 1 | 7 |
-| HGSOC | 242 | THBS2–CD47 | 9 | 3 | 5 |
-| HGSOC | 242 | CXCL12–CXCR4 | 41 | 6 | 3 |
-| DCIS | 428 | CDH5–CDH5 | 46 | 7 | 8 |
-| DCIS | 428 | CCL21–CCR7 | 24 | 10 | 23 |
-| TNBC | 267 | CLEC2D–KLRB1 | 2 | 1 | 5 |
-| TNBC | 267 | CXCL12–CXCR4 | 183 | 144 | 80 |
+| Section | Eligible pairs | LR pair | 1.0 (attention-only) | 0.75 | 0.5 | 0.25 | 0.0 (support-only) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| cSCC | 165 | TNC–SDC1 | 14 | 1 | 7 | 35 | 46 |
+| HGSOC | 242 | THBS2–CD47 | 9 | 3 | 5 | 22 | 59 |
+| HGSOC | 242 | CXCL12–CXCR4 | 41 | 6 | 3 | 7 | 25 |
+| DCIS | 428 | CDH5–CDH5 | 46 | 7 | 8 | 24 | 58 |
+| DCIS | 428 | CCL21–CCR7 | 24 | 10 | 23 | 76 | 127 |
+| TNBC | 267 | CLEC2D–KLRB1 | 2 | 1 | 5 | 36 | 77 |
+| TNBC | 267 | CXCL12–CXCR4 | 183 | 144 | 80 | 33 | 19 |
 
 ### Leave-one-seed-out stability
 
 Range of Top-10 Jaccard overlaps between the five-run consensus and each
 four-run omission (fixed five-run eligible candidate set, ties included):
 
-| Section | Attention-only | w075 |
-|---|---:|---:|
-| cSCC | 0.750–1.000 | 1.000–1.000 |
-| HGSOC | 0.750–1.000 | 0.818–1.000 |
-| DCIS | 0.667–1.000 | 0.667–0.818 |
-| TNBC | 0.429–1.000 | 0.538–1.000 |
+| Section | 1.0 (attention-only) | 0.75 | 0.5 | 0.25 | 0.0 (support-only) |
+|---|---:|---:|---:|---:|---:|
+| cSCC | 0.750–1.000 | 1.000–1.000 | 0.500–0.909 | 0.833–1.000 | 1.000–1.000 |
+| HGSOC | 0.750–1.000 | 0.818–1.000 | 0.818–1.000 | 1.000–1.000 | 1.000–1.000 |
+| DCIS | 0.667–1.000 | 0.667–0.818 | 0.818–1.000 | 0.818–1.000 | 1.000–1.000 |
+| TNBC | 0.429–1.000 | 0.538–1.000 | 0.538–1.000 | 0.538–1.000 | 1.000–1.000 |
+
+The support-only rankings were identical across the seed omissions in these
+fixed graphs. The overlap measures sensitivity to omitting a training seed.
 
 ### Common-set comparisons
 
-For HGSOC, 18 of the 50 published stroma-to-tumor candidates from long-term
-survivors were rankable in the 233-pair common set. At the top 10% cutoff,
-Spagraph attention-only, Spagraph w075, CellChat and COMMOT recovered 3, 9, 6
-and 2 of the 18 pairs, respectively. At the top 20% cutoff, they recovered
-6, 10, 10 and 10 ([Ferri-Borgogno et al.](https://doi.org/10.1158/0008-5472.CAN-22-1821)).
+For HGSOC, 18 of the 50 stromal-to-tumor pairs inferred from two long-term
+survivor samples were rankable in the 233-pair set shared by Spagraph,
+CellChat and COMMOT. Each ranking used the same 233 candidates. Cutoffs
+include ties at ranks 11, 23 and 46. The reference comes from
+[Ferri-Borgogno et al., Supplementary Fig. 8](https://doi.org/10.1158/0008-5472.CAN-22-1821).
+
+| Ranking | Top 5% | Top 10% | Top 20% |
+|---|---:|---:|---:|
+| Spagraph (`1.0`) | 2/18 | 3/18 | 6/18 |
+| Spagraph (`0.75`) | 4/18 | 9/18 | 10/18 |
+| Spagraph (`0.5`) | 6/18 | 9/18 | 14/18 |
+| Spagraph (`0.25`) | 5/18 | 7/18 | 13/18 |
+| Spagraph (`0.0`) | 2/18 | 6/18 | 12/18 |
+| CellChat | 2/18 | 6/18 | 10/18 |
+| COMMOT | 1/18 | 2/18 | 10/18 |
 
 Within the 257-pair TNBC common set, Spagraph w075 ranked CLEC2D–KLRB1 first,
 while CXCL12–CXCR4 ranked 138th with Spagraph w075, 16th with CellChat and 7th

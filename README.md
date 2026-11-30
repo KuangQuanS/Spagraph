@@ -111,7 +111,7 @@ spg.cellcom(
 - **Stage 2:** Writes `*_composition.csv`, `config_deconv.txt`, training diagnostics, and (when `save_reconstructed_genes=True`) `*_spot_cell_expr.csv`.
 - **Stage 3:** Writes `communication_edge_statistics.csv` (unique directed edges with complete LR support) and `lr_pair_statistics.csv` per run, plus `lr_pair_ensemble_statistics.csv` and `cellcom_ensemble_manifest.json` for multi-seed runs.
 
-### Optional Stage 2 Ensemble & Configurable Stage 3 Consensus
+### Optional Stage 2 Ensemble
 
 Repeat only Stage 2 while reusing the same Stage 1 representation:
 
@@ -125,18 +125,35 @@ deconv_result = spg.deconv_ensemble(
 )
 ```
 
-For multi-seed Stage 3 runs, each run scores eligible LR pairs by
-`α × attention percentile + (1 − α) × log1p(supporting edges) percentile`,
-averaged across seeds:
+### Configurable Stage 3 Consensus
 
-| `attention_weight` (α) | Meaning | Output file |
+For each seed, Spagraph converts mean attention and `log1p`-transformed unique
+supporting-edge counts to percentiles among eligible ligand–receptor (LR)
+pairs. It averages `α × attention percentile + (1 − α) × edge-support percentile`
+across seeds.
+With the standard Stage 3 outputs, a pair must have at least 10 unique
+supporting edges in every included run to receive a consensus rank.
+
+| `attention_weight` (α) | When to use it | Output file |
 |---:|---|---|
-| `1.0` (default) | Attention percentile only | `lr_pair_ensemble_statistics.csv` |
-| `0.75` (`ranking_mode="w075"`) | 75% attention + 25% edge support (≥10 edges/run) | `lr_pair_ensemble_w075_statistics.csv` |
-| `0.5` | Equal attention and support weight (≥10 edges/run) | `lr_pair_ensemble_w0p5_statistics.csv` |
+| `1.0` (default) | Use the original attention-only consensus. | `lr_pair_ensemble_statistics.csv` |
+| `0.75` | Start here for support-aware ranking with attention as the main signal (75% attention, 25% support). | `lr_pair_ensemble_w075_statistics.csv` |
+| `0.5` | Give attention and edge coverage equal weight. | `lr_pair_ensemble_w0p5_statistics.csv` |
+| `0.0` | Use edge coverage alone as a baseline. | `lr_pair_ensemble_w0p0_statistics.csv` |
 
-Pass `attention_weight=0.75` directly to `spg.cellcom(...)` / `spg.cellcom_ensemble(...)`,
-or re-rank saved per-seed runs without retraining:
+Lower weights favor broadly supported pairs and can move spatially restricted
+candidates down the ranking.
+
+In five saved cSCC runs, TNC–SDC1 ranked 14th at `1.0`, first at `0.75`, and
+seventh at `0.5`. In HGSOC, the top 10% recovered 3/18 published interface
+candidates at `1.0` and 9/18 at both `0.75` and `0.5`. At the top 20%,
+`0.5` recovered 14/18 and `0.75` recovered 10/18. See the
+[five-weight comparison and seed stability results](docs/reproduction.md#configurable-lr-consensus-ranking).
+
+Set `attention_weight=0.75` in the multi-seed `spg.cellcom(...)` call above
+or in `spg.cellcom_ensemble(...)`. The `ranking_mode="w075"` alias selects
+the same weight. To compare weights without retraining, reuse the seed
+directories containing the saved `lr_pair_statistics.csv` files:
 
 ```python
 from pathlib import Path
